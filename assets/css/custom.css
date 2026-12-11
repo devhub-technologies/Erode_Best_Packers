@@ -1,0 +1,255 @@
+/* =====================================================================
+   Erode Best Packers & Movers  -  custom.css
+   Loaded AFTER build/assets/app-*.css  (never edit the build file; its
+   name changes on every build).
+
+   CONTENTS
+   1. Brand colours (taken from the banner)  <- change colours HERE only
+   2. Colour mapping for existing template classes
+   3. Light / dark section rules
+   4. Base + typography helpers
+   5. Layout, spacing & mobile
+   6. DevHub credit (footer)
+   7. Footer / section separation
+   8. Mobile drawer menu
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. BRAND COLOURS
+   --------------------------------------------------------------------- */
+:root {
+    --brand-green:       #0b6b1d;   /* main green (title, headings accents) */
+    --brand-green-dark:  #07461b;   /* dark section background             */
+    --brand-green-deep:  #032a0e;   /* hero / darkest background           */
+    --brand-green-light: #1aa339;   /* hover / highlights                  */
+    --brand-yellow:      #ffe500;   /* "Best", 24 Hours badge, buttons     */
+    --brand-red:         #d9201f;   /* call button, ribbon                 */
+    --brand-navy:        #10206e;   /* phone numbers, headings on white    */
+    --brand-pink:        #e6197f;   /* "Safe Move... Happy Move..." slogan */
+    --brand-pink-light:  #ff6bb5;   /* slogan on dark backgrounds          */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. COLOUR MAPPING
+   Re-points the template's theme tokens to the brand colours, so every
+   existing class (bg-warning, text-warning, bg-slate-900 ...) follows.
+   --------------------------------------------------------------------- */
+:root {
+    /* accent (was yellow-amber) */
+    --color-warning:         var(--brand-yellow);
+    --color-warning-content: var(--brand-green-deep);
+    --color-error:           var(--brand-red);
+    --color-primary:         var(--brand-green);
+    --color-primary-content: #ffffff;
+
+    /* slate scale -> green-tinted scale */
+    --color-slate-50:  #f3faf4;
+    --color-slate-100: #e6f3e9;
+    --color-slate-200: #cfe5d4;
+    --color-slate-300: #b2d3ba;
+    --color-slate-400: #8fb99a;
+    --color-slate-500: #4d7a59;
+    --color-slate-600: #3b6a47;
+    --color-slate-700: #2b5236;
+    --color-slate-800: #0c5226;
+    --color-slate-900: #06391a;
+    --color-slate-950: #032a0e;
+}
+
+/* hard-coded hex colours used by the template sections */
+.bg-\[\#0f172a\]                    { background-color: var(--brand-green-dark); }
+.bg-\[\#020617\], .bg-\[\#050816\]  { background-color: var(--brand-green-deep); }
+.border-\[\#0f172a\]                { border-color: var(--brand-green-dark); }
+
+::selection { background: var(--brand-yellow); color: var(--brand-green-deep); }
+
+
+/* ---------------------------------------------------------------------
+   3. LIGHT / DARK SECTIONS
+   Yellow is unreadable on white, so inside white sections the "warning"
+   accent becomes green. Dark blocks reset it back to yellow.
+   --------------------------------------------------------------------- */
+.bg-white                { --color-warning: var(--brand-green); --color-warning-content: #ffffff; }
+.bg-\[\#0f172a\],
+.bg-slate-900,
+.work-card,
+.popup-form,
+.hero-min                { --color-warning: var(--brand-yellow); --color-warning-content: var(--brand-green-deep); }
+
+/* headings on white sections use the navy from the banner */
+.bg-white :is(h2, h3).text-slate-900 { color: var(--brand-navy); }
+
+/* small grey text on dark green stays readable */
+.bg-\[\#0f172a\] .text-slate-500 { color: var(--color-slate-400); }
+
+/* slogan  "Safe Move... Happy Move..." */
+.slogan           { color: var(--brand-pink-light); }
+.bg-white .slogan { color: var(--brand-pink); }
+
+/* popup icon */
+.popup-form .bg-warning .text-white { color: var(--brand-green-deep); }
+
+/* navbar "Call for Free Quote" button (red like the banner) */
+.btn-call { --btn-bg: var(--brand-red); --btn-fg: #ffffff; }
+.btn-call:hover { --btn-bg: #ffffff; --btn-fg: var(--brand-red); }
+
+
+/* ---------------------------------------------------------------------
+   4. BASE
+   --------------------------------------------------------------------- */
+html { overflow-x: hidden; }   /* no horizontal scroll on mobile (html only, so body keeps normal scrolling) */
+img  { max-width: 100%; }
+
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.animate-spin-slow   { animation: spin-slow 8s linear infinite; }
+
+
+/* ---------------------------------------------------------------------
+   5. LAYOUT, SPACING & MOBILE
+   --------------------------------------------------------------------- */
+/* Section top & bottom gap (reduced) */
+.sec-pad    { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.sec-pad-sm { padding-top: 0; padding-bottom: 0; }
+.sec-head   { margin-bottom: 1.75rem !important; }
+.sec-gap    { margin-top: 1.75rem !important; }
+.sec-stack > * + * { margin-top: 1.75rem !important; }
+
+/* Hero */
+.hero-min   { min-height: auto; }
+.hero-inner { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+.hero-badge { margin-bottom: 1.25rem !important; }
+.hero-h1    { font-size: clamp(2.4rem, 11vw, 3.5rem); line-height: 0.95; }
+.hero-actions { margin-top: 1.75rem !important; }
+.hero-stats { margin-top: 2rem !important; padding-top: 1.5rem !important; }
+
+/* Cards / images */
+.about-img  { height: 300px; }
+.work-card  { height: 300px; }
+.exp-wrap   { height: 380px; }
+.why-box    { padding-top: 1.5rem; padding-bottom: 1.5rem; margin-bottom: 0 !important; }
+.popup-form { width: 100%; max-width: 550px; max-height: 92dvh; overflow-y: auto; }
+.foot-links { flex-wrap: wrap; justify-content: center; gap: .5rem 1.5rem !important; }
+.foot-bottom { text-align: center; }
+
+@media (min-width: 768px) {
+    .sec-pad    { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+    .sec-pad-sm { padding-top: 0; padding-bottom: 0; }
+    .sec-head   { margin-bottom: 2.5rem !important; }
+    .sec-gap    { margin-top: 2.5rem !important; }
+    .sec-stack > * + * { margin-top: 2.5rem !important; }
+    .hero-inner { padding-top: 4rem; padding-bottom: 3.5rem; }
+    .hero-min   { min-height: 78vh; }
+    .hero-h1    { font-size: clamp(3.5rem, 8vw, 6.5rem); }
+    .hero-actions { margin-top: 2.5rem !important; }
+    .hero-stats { margin-top: 3rem !important; padding-top: 2.5rem !important; }
+    .about-img  { height: 420px; }
+    .work-card  { height: 400px; }
+    .exp-wrap   { height: 520px; }
+    .why-box    { padding-top: 3rem; padding-bottom: 3rem; }
+}
+@media (min-width: 1024px) {
+    .exp-wrap { height: 560px; }
+    .why-box  { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+}
+@media (max-width: 640px) {
+    .sec-title { font-size: 2rem !important; line-height: 1.15 !important; }
+}
+
+
+/* ---------------------------------------------------------------------
+   6. DEVHUB CREDIT (footer)
+   --------------------------------------------------------------------- */
+.devhub {
+    font-family: 'Tangerine', cursive;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+.devhub:hover { font-size: 32px; color: #fff !important; text-decoration: none; }
+
+@media (max-width: 640px) {
+    .devhub       { font-size: 24px; }
+    .devhub:hover { font-size: 26px; }
+}
+
+/* ---------------------------------------------------------------------
+   7. FOOTER / SECTION SEPARATION
+   --------------------------------------------------------------------- */
+section .why-box        { margin-bottom: 2.5rem !important; }   /* gap above footer */
+footer.bg-\[\#0f172a\]  { background-color: var(--brand-green-deep); border-top: 4px solid var(--brand-yellow); }
+
+
+/* ---------------------------------------------------------------------
+   8. MOBILE DRAWER MENU
+   --------------------------------------------------------------------- */
+.m-menu { display: flex; flex-direction: column; gap: .35rem; padding: 1rem .75rem; list-style: none; }
+
+.m-link {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .85rem 1rem; border-radius: .9rem;
+    color: #fff; font-size: 1rem; font-weight: 700;
+    transition: background .2s, color .2s;
+}
+.m-link:hover,
+.m-link.is-open { background: rgba(255, 255, 255, .08); color: var(--brand-yellow); }
+.m-icon  { font-size: 1.35rem; color: var(--brand-yellow); flex-shrink: 0; }
+.m-arrow { font-size: 1rem; transition: transform .3s; }
+
+/* dropdown */
+.m-sub {
+    display: flex; flex-direction: column; gap: .5rem;
+    margin: .4rem 0 .6rem 1.5rem;
+    padding: .25rem 0 .25rem 1rem;
+    border-left: 2px solid var(--brand-yellow);
+    list-style: none;
+}
+.m-sub a {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .65rem .75rem; border-radius: .8rem;
+    background: rgba(255, 255, 255, .04);
+    transition: background .2s;
+}
+.m-sub a:hover { background: rgba(255, 229, 0, .12); }
+.m-sub-icon {
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    width: 2.25rem; height: 2.25rem; border-radius: .6rem;
+    background: rgba(255, 229, 0, .15); color: var(--brand-yellow); font-size: 1.15rem;
+}
+.m-sub b     { display: block; color: #fff; font-size: .875rem; font-weight: 700; line-height: 1.2; }
+.m-sub small { display: block; margin-top: .15rem; color: var(--color-slate-400); font-size: .7rem; }
+
+/* ---------------------------------------------------------------------
+   PAGE HERO (inner pages) - not clipped, so nav dropdowns show fully
+   --------------------------------------------------------------------- */
+.page-hero { min-height: 400px; }
+@media (min-width: 768px) { .page-hero { min-height: 500px; } }
+.nav-dd { width: max-content; max-width: 92vw; }
+
+/* ---------------------------------------------------------------------
+   IMAGE LIGHTBOX (projects page): zoom + close
+   --------------------------------------------------------------------- */
+.lb          { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: #000; }
+.lb-bar      { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .75rem 1rem; flex-shrink: 0; }
+.lb-title    { color: rgba(255, 255, 255, .85); font-size: .875rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-tools    { display: flex; align-items: center; gap: .5rem; flex-shrink: 0; }
+.lb-btn      { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 9999px;
+               background: rgba(255, 255, 255, .16); color: #fff; font-size: 1.6rem; font-weight: 900; line-height: 1; border: 0; cursor: pointer; transition: background .2s; }
+.lb-btn:hover { background: rgba(255, 255, 255, .32); }
+.lb-btn:disabled { opacity: .3; cursor: not-allowed; }
+.lb-pct      { width: auto; min-width: 3.25rem; padding: 0 .75rem; font-size: .75rem; }
+.lb-close    { background: #dc2626; margin-left: .25rem; font-size: 1.9rem; }
+.lb-close:hover { background: #ef4444; }
+.lb-stage    { flex: 1 1 auto; min-height: 0; overflow: auto; padding: .75rem; display: flex; -webkit-overflow-scrolling: touch; }
+.lb-img      { margin: auto; border-radius: .75rem; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); user-select: none; -webkit-user-select: none; display: block; }
+.lb-fit      { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; }
+.lb-zoomed   { max-width: none; height: auto; cursor: zoom-out; }
+@media (max-width: 480px) {
+    .lb-bar   { padding: .5rem; }
+    .lb-title { display: none; }
+    .lb-tools { width: 100%; justify-content: space-between; }
+    .lb-btn   { width: 2.5rem; height: 2.5rem; }
+}
